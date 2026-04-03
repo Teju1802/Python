@@ -1,0 +1,29 @@
+import pypdf
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+# 1. Load the PDF
+reader = pypdf.PdfReader("Craft and hawkins.pdf")
+full_text = ""
+
+# 2. Extract text from the first 5 pages for a test
+for i in range(5):
+    full_text += reader.pages[i].extract_text()
+
+# 3. Setup the "Slicer" (The Chunker)
+text_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=500,        # Each chunk is 500 characters
+    chunk_overlap=50,      # 50 characters of "memory" from the last chunk
+    length_function=len
+)
+
+# 4. Create the chunks
+chunks = text_splitter.split_text(full_text)
+
+# 5. Report the results to the Terminal
+print(f"--- Chunking Report ---")
+print(f"Total characters read: {len(full_text)}")
+print(f"Number of chunks created: {len(chunks)}")
+print(f"\n--- Preview of Chunk #1 ---")
+print(chunks[0])
+print(f"\n--- Preview of Chunk #2 ---")
+print(chunks[1])
